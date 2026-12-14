@@ -35,7 +35,7 @@ try {
   if(-not(Test-Path $payload)){throw 'Expected public driver payload is missing'}
   $guard=if(Test-Path 'tools/Assert-DriverPackageVersion.ps1'){'tools/Assert-DriverPackageVersion.ps1'}else{'scripts/Assert-DriverPackageVersion.ps1'}
   & $guard -PackagePath $payload -ManifestPath $package.manifest -ReleaseVersion $Version
-  $delivery=Join-Path $root ('artifacts/'+$package.id+'.delivery.json')
+  $delivery=Join-Path $root 'artifacts/crestron-driver-package.json'
   @{standardVersion='1.0';packageType='CrestronHomeDriver';driverPlatform='Crestron Home';payloadType='pkg';payloadFile=$package.payload;containsManagedDllPayload=$false;packageId=$package.id;packageVersion=$Version;displayName=$package.displayName;vendor=$package.vendor;driverCategory=$package.category}|ConvertTo-Json|Set-Content $delivery
   & dotnet pack $package.project -c Release --no-build --output $out "-p:PackageVersion=$Version" "-p:PackageDriverPkgPath=$payload" "-p:PackageDriverManifestPath=$delivery" "-p:PackageReleaseNotesFile=$root/RELEASE-NOTES.md"
   if($LASTEXITCODE){throw 'Driver NuGet wrapper packaging failed'}
@@ -53,6 +53,7 @@ try {
  foreach($package in $config.packages){
   $zip=[IO.Compression.ZipFile]::OpenRead((Join-Path $out ($package.id+'.'+$Version+'.nupkg')))
   try{
+   if(-not $zip.GetEntry('crestron-driver-package.json')){throw 'NuGet wrapper is missing the root delivery manifest'}
    $entry=$zip.GetEntry($package.payload)
    if(-not $entry){throw 'NuGet wrapper is missing the root driver package'}
    $stream=$entry.Open()
