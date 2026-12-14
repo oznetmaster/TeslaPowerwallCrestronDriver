@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file.
 
 This changelog records shipped features, fixes, compatibility and runtime dependency changes. See [development and validation history](DEVELOPMENT-HISTORY.md) for tests, CI, build tooling and work not yet released.
 
+## [2.0.10](https://github.com/oznetmaster/TeslaPowerwallCrestronDriver/releases/tag/v2.0.10) — 2026-12-15
+
+- Use TeslaPowerwallLibrary 2.6.0 in the driver and provisioning tool. The driver embeds System.Text.Json and Microsoft.Bcl.AsyncInterfaces 10.0.16.
+- Incorporate the library’s reconnect and telemetry fixes since the previous public driver build.
+
 ## [2.0.9](https://github.com/oznetmaster/TeslaPowerwallCrestronDriver/releases/tag/v2.0.9) - 2026-11-10
 
 - Use TeslaPowerwallLibrary 2.5.1 in the driver and local provisioning tool.
