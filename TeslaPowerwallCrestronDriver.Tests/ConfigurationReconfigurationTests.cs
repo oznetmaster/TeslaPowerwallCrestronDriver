@@ -210,14 +210,15 @@ public sealed class ConfigurationReconfigurationTests
 		Assert.That (controller.GetFirstConfigurationStep ().Id, Is.EqualTo (step.Id));
 		Assert.That (_actions.Count, Is.EqualTo (count));
 		Assert.That (controller.GetAllConfigurationValues ().ConfigurationSettings, Is.EqualTo (before));
-		foreach (var pair in values)
+		foreach (var pair in values.Where (item => item.Key != "RefreshToken"))
 			Assert.That (step.ConfigurationItems.Single (item => item.Id == pair.Key).Value.CurrentValue, Is.EqualTo (pair.Value), pair.Key);
-		var hidden = step.ConfigurationItems.Single (item => item.Id == "RefreshToken");
+		var hidden = step.ConfigurationItems.Single (item => item.Id == "AuthorizationData");
 		Assert.That (hidden.UsageContext, Is.EqualTo ("Data"));
 		Assert.That (hidden.Value.Persistent && hidden.Value.Masked, Is.True);
-		var prompt = step.ConfigurationItems.Single (item => item.Id == "NewRefreshToken");
+		Assert.That (hidden.Value.CurrentValue, Is.EqualTo (values["RefreshToken"]));
+		var prompt = step.ConfigurationItems.Single (item => item.Id == "RefreshToken");
 		Assert.That (prompt.UsageContext, Is.EqualTo ("Generic.Prompt"));
-		Assert.That (prompt.Value.Persistent, Is.False);
+		Assert.That (prompt.Value.Persistent, Is.True);
 		Assert.That (prompt.Value.Masked, Is.True);
 		Assert.That (prompt.Value.CurrentValue, Is.Null.Or.Empty);
 		}
@@ -228,23 +229,24 @@ public sealed class ConfigurationReconfigurationTests
 		var controller = CreatePreservingController ();
 		Assert.That (controller.ApplyConfiguration (LegacyValues (true)).ConfigurationErrorsByItemId, Is.Empty);
 		var step = controller.GetFirstConfigurationStep ();
-		controller.NotifyValuesChanged (new Dictionary<string, DriverEntityValue?> { ["RefreshToken"] = new DriverEntityValue ("synthetic-rotated-token") });
+		controller.NotifyValuesChanged (new Dictionary<string, DriverEntityValue?> { ["AuthorizationData"] = new DriverEntityValue ("synthetic-rotated-token") });
 		var result = controller.ApplyConfigurationStep (step.Id, new Dictionary<string, string>
 			{
 			["RefreshToken"] = "synthetic-refresh-token",
-			["NewRefreshToken"] = string.Empty,
+			["AuthorizationData"] = "synthetic-refresh-token",
 			["RefreshIntervalSeconds"] = "120"
 			});
 		Assert.That (result.ConfigurationErrorsByItemId, Is.Empty);
 		Assert.That (result.NextConfigurationStep, Is.Null);
 		var stored = controller.GetAllConfigurationValues ().ConfigurationSettings;
-		Assert.That (stored["RefreshToken"], Is.EqualTo ("synthetic-rotated-token"));
+		Assert.That (stored["AuthorizationData"], Is.EqualTo ("synthetic-rotated-token"));
 		Assert.That (stored["RefreshIntervalSeconds"], Is.EqualTo ("120"));
-		Assert.That (stored.ContainsKey ("NewRefreshToken"), Is.False);
+		Assert.That (stored["RefreshToken"], Is.EqualTo ("synthetic-refresh-token"));
 		var restored = CreatePreservingController ();
-		var replay = new Dictionary<string, string> (stored) { ["NewRefreshToken"] = string.Empty };
+		var replay = new Dictionary<string, string> (stored);
 		Assert.That (restored.ApplyConfiguration (replay).ConfigurationErrorsByItemId, Is.Empty);
-		Assert.That (restored.GetAllConfigurationValues ().ConfigurationSettings["RefreshToken"], Is.EqualTo ("synthetic-rotated-token"));
+		Assert.That (restored.GetAllConfigurationValues ().ConfigurationSettings["AuthorizationData"], Is.EqualTo ("synthetic-rotated-token"));
+		Assert.That (_received.Last ()["AuthorizationData"].Value.GetValue<string> (), Is.EqualTo ("synthetic-rotated-token"));
 		}
 
 	[Test]
@@ -252,21 +254,19 @@ public sealed class ConfigurationReconfigurationTests
 		{
 		var controller = CreatePreservingController ();
 		var changed = new List<string> ();
-		controller.ConfigurationItemsUpdated += (_, args) => changed.AddRange (args.ConfigurationItems.Where (item => item.Id == "RefreshToken" && item.UsageContext == "Data" && item.Value.Masked && item.Value.Persistent).Select (item => item.Value.CurrentValue));
+		controller.ConfigurationItemsUpdated += (_, args) => changed.AddRange (args.ConfigurationItems.Where (item => item.Id == "AuthorizationData" && item.UsageContext == "Data" && item.Value.Masked && item.Value.Persistent).Select (item => item.Value.CurrentValue));
 		var values = LegacyValues (true);
-		values.Remove ("RefreshToken");
-		values["NewRefreshToken"] = "synthetic-new-authorization";
+		values["RefreshToken"] = "synthetic-new-authorization";
 		var initial = controller.ApplyConfigurationStep (controller.GetFirstConfigurationStep ().Id, values);
 		Assert.That (initial.ConfigurationErrorsByItemId, Is.Empty);
 		Assert.That (initial.NextConfigurationStep, Is.Null);
 		var stored = controller.GetAllConfigurationValues ().ConfigurationSettings;
-		Assert.That (stored["RefreshToken"], Is.EqualTo ("synthetic-new-authorization"));
+		Assert.That (stored["AuthorizationData"], Is.EqualTo ("synthetic-new-authorization"));
 		Assert.That (changed, Does.Contain ("synthetic-new-authorization"), "Home must be notified of the internal authorization value on initial setup.");
-		Assert.That (stored.ContainsKey ("NewRefreshToken"), Is.False);
-		Assert.That (_received.Last ()["RefreshToken"].Value.GetValue<string> (), Is.EqualTo ("synthetic-new-authorization"));
-		var replace = controller.ApplyConfiguration (new Dictionary<string, string> { ["NewRefreshToken"] = "synthetic-replacement" });
+		Assert.That (_received.Last ()["AuthorizationData"].Value.GetValue<string> (), Is.EqualTo ("synthetic-new-authorization"));
+		var replace = controller.ApplyConfiguration (new Dictionary<string, string> { ["RefreshToken"] = "synthetic-replacement" });
 		Assert.That (replace.ConfigurationErrorsByItemId, Is.Empty);
-		Assert.That (controller.GetAllConfigurationValues ().ConfigurationSettings["RefreshToken"], Is.EqualTo ("synthetic-replacement"));
-		Assert.That (controller.GetFirstConfigurationStep ().ConfigurationItems.Single (item => item.Id == "NewRefreshToken").Value.CurrentValue, Is.Null.Or.Empty);
+		Assert.That (controller.GetAllConfigurationValues ().ConfigurationSettings["AuthorizationData"], Is.EqualTo ("synthetic-replacement"));
+		Assert.That (controller.GetFirstConfigurationStep ().ConfigurationItems.Single (item => item.Id == "RefreshToken").Value.CurrentValue, Is.Null.Or.Empty);
 		}
 	}

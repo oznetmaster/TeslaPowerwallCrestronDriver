@@ -112,6 +112,15 @@
       },
       {
         "Id": "RefreshToken",
+        "Title": "Tesla Refresh Token",
+        "Description": "Enter a newly issued Tesla OAuth refresh token to authorize or reauthorize the selected account. Leave blank to retain the saved authorization. A Fleet token must match the configured Client ID.",
+        "Required": false,
+        "Persistent": true,
+        "Masked": true,
+        "ValueType": "String"
+      },
+      {
+        "Id": "AuthorizationData",
         "Title": "Tesla Authorization Data",
         "Description": "Internal persistent Tesla refresh token. The driver updates it when Tesla rotates the token.",
         "Required": false,
@@ -119,17 +128,6 @@
         "Masked": true,
         "ValueType": "String",
         "UsageContext": "Data",
-        "Availability": "Always"
-      },
-      {
-        "Id": "NewRefreshToken",
-        "Title": "Tesla Refresh Token",
-        "Description": "Enter a newly issued Tesla OAuth refresh token to authorize or reauthorize the selected account. Leave blank to retain the saved authorization. A Fleet token must match the configured Client ID.",
-        "Required": false,
-        "Persistent": false,
-        "Masked": true,
-        "ValueType": "String",
-        "UsageContext": "Generic.Prompt",
         "Availability": "Always"
       },
       {
@@ -160,7 +158,7 @@
           "UseCloudHistory",
           "ClientId",
           "RefreshToken",
-          "NewRefreshToken",
+          "AuthorizationData",
           "SiteId",
           "RefreshIntervalSeconds",
           "LocalHost",

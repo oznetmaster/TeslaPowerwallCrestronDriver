@@ -19,8 +19,8 @@ namespace TeslaPowerwall.CrestronDriver;
 /// </summary>
 internal sealed class PowerwallConfigurationController : IDriverConfigurationController
 	{
-	internal const string AuthorizationId = "RefreshToken";
-	internal const string ReplacementId = "NewRefreshToken";
+	internal const string AuthorizationId = "AuthorizationData";
+	internal const string ReplacementId = "RefreshToken";
 
 	private readonly DataDrivenConfigurationController _inner;
 	private readonly Lazy<ConfigurationStep> _template;
@@ -77,16 +77,24 @@ internal sealed class PowerwallConfigurationController : IDriverConfigurationCon
 	public ApplyConfigurationResult ApplyConfiguration (IDictionary<string, string> values)
 		{
 		var normalized = new Dictionary<string, string> (values ?? new Dictionary<string, string> (), StringComparer.Ordinal);
-		if (normalized.TryGetValue (ReplacementId, out string replacement))
+		var stored = _inner.GetAllConfigurationValues ().ConfigurationSettings;
+		bool hasAuthorization = stored.TryGetValue (AuthorizationId, out string current) && !string.IsNullOrWhiteSpace (current);
+		bool hasReplacement = normalized.TryGetValue (ReplacementId, out string replacement) && !string.IsNullOrWhiteSpace (replacement);
+		bool hasIncomingAuthorization = normalized.TryGetValue (AuthorizationId, out string incoming) && !string.IsNullOrWhiteSpace (incoming);
+		if (hasAuthorization)
 			{
-			normalized.Remove (ReplacementId);
-			if (!string.IsNullOrWhiteSpace (replacement))
+			// Once internal authorization exists, an installer form or startup replay must not
+			// overwrite it with stale hidden data or the original stored installer token.
+			normalized.Remove (AuthorizationId);
+			if (hasReplacement && (!stored.TryGetValue (ReplacementId, out string prior) || replacement != prior))
 				normalized[AuthorizationId] = replacement;
-			else if (_inner.GetAllConfigurationValues ().ConfigurationSettings.TryGetValue (AuthorizationId, out string current) && !string.IsNullOrWhiteSpace (current))
-				// The installer prompt is deliberately blank on reopen. Home may also send a blank
-				// masked data item with the form; it must not erase the live authorization.
-				normalized.Remove (AuthorizationId);
 			}
+		else if (!hasIncomingAuthorization && hasReplacement)
+			// Legacy installations have only the installer field. The SDK persists the new
+			// internal value and subsequent refresh notifications use that value exclusively.
+			normalized[AuthorizationId] = replacement;
+		if (!hasReplacement)
+			normalized.Remove (ReplacementId);
 		var result = _inner.ApplyConfiguration (normalized);
 		if (result.ConfigurationErrorsByItemId.TryGetValue (AuthorizationId, out string error))
 			{
@@ -105,10 +113,7 @@ internal sealed class PowerwallConfigurationController : IDriverConfigurationCon
 				Array.Empty<KeyValuePair<string, string>> (), "Unknown Powerwall configuration step.");
 		// The driver has one step and no conditional transitions. Applying it as a flat
 		// configuration preserves omitted fields and avoids the SDK's wizard reset path.
-		var submitted = new Dictionary<string, string> (values ?? new Dictionary<string, string> (), StringComparer.Ordinal);
-		if (!submitted.ContainsKey (ReplacementId) && _inner.GetAllConfigurationValues ().ConfigurationSettings.TryGetValue (AuthorizationId, out string current) && !string.IsNullOrWhiteSpace (current))
-			submitted[ReplacementId] = string.Empty;
-		var result = ApplyConfiguration (submitted);
+		var result = ApplyConfiguration (values);
 		bool complete = result.ConfigurationErrorsByItemId.Count == 0 && result.InvalidConfigurationItemIdsReceived.Count == 0 && result.RemainingConfigurationItemsToSet.Count == 0;
 		return ApplyConfigurationStepResult.Create (complete ? null : GetFirstConfigurationStep (), result.InvalidConfigurationItemIdsReceived,
 			result.ConfigurationErrorsByItemId, complete ? null : "Correct the configuration values and retry.");

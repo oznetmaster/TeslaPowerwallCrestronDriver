@@ -584,7 +584,7 @@ public sealed partial class TeslaPowerwallDriver
 			{
 			if (_disposed || _connectionRetiring || (!ReferenceEquals (sender, _client) && !ReferenceEquals (sender, _historyClient)))
 				return;
-			// Only RefreshToken is persisted: AccessToken is never configured or read back by the driver, since
+			// Only the refresh token is persisted in AuthorizationData: AccessToken is never configured or read back by the driver, since
 			// the library derives a fresh one from RefreshToken alone on every connect (see GetOrCreateClient).
 			if (string.IsNullOrWhiteSpace (e.RefreshToken))
 				{
@@ -596,7 +596,7 @@ public sealed partial class TeslaPowerwallDriver
 
 			var updates = new Dictionary<string, DriverEntityValue?> (StringComparer.OrdinalIgnoreCase)
 				{
-				["RefreshToken"] = new DriverEntityValue (e.RefreshToken),
+				[PowerwallConfigurationController.AuthorizationId] = new DriverEntityValue (e.RefreshToken),
 				};
 
 			try
@@ -616,7 +616,7 @@ public sealed partial class TeslaPowerwallDriver
 			{
 			if (_disposed || _connectionRetiring || (!ReferenceEquals (sender, _client) && !ReferenceEquals (sender, _historyClient)))
 				return;
-			// Only RefreshToken is persisted: AccessToken is never configured or read back by the driver, since
+			// Only the refresh token is persisted in AuthorizationData: AccessToken is never configured or read back by the driver, since
 			// the library derives a fresh one from RefreshToken alone on every connect (see GetOrCreateClient).
 			if (string.IsNullOrWhiteSpace (e.RefreshToken))
 				{
@@ -628,7 +628,7 @@ public sealed partial class TeslaPowerwallDriver
 
 			var updates = new Dictionary<string, DriverEntityValue?> (StringComparer.OrdinalIgnoreCase)
 				{
-				["RefreshToken"] = new DriverEntityValue (e.RefreshToken),
+				[PowerwallConfigurationController.AuthorizationId] = new DriverEntityValue (e.RefreshToken),
 				};
 
 			try

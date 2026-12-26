@@ -54,7 +54,7 @@ public sealed class ConfigurationLifecycleTests
 			Field (field).SetValue (_driver, "synthetic-old-token");
 		var values = new Dictionary<string, DriverEntityValue?> { ["ClientId"] = new DriverEntityValue (clientId) };
 		if (resubmitPriorToken)
-			values["RefreshToken"] = new DriverEntityValue ("synthetic-old-token");
+			values[PowerwallConfigurationController.AuthorizationId] = new DriverEntityValue ("synthetic-old-token");
 		var errors = Apply (values);
 		Assert.That (errors.ConfigurationErrorsByItemId.ContainsKey ("RefreshToken"), Is.True);
 		Assert.That (Field ("_refreshToken").GetValue (_driver), Is.EqualTo ("synthetic-old-token"), "A rejected edit must leave active configuration intact.");
@@ -70,10 +70,10 @@ public sealed class ConfigurationLifecycleTests
 		var result = controller.ApplyConfigurationStep (step.Id, new Dictionary<string, string>
 			{
 			["ConnectionMode"] = "Cloud",
-			["NewRefreshToken"] = string.Empty
+			["RefreshToken"] = string.Empty
 			});
-		Assert.That (result.ConfigurationErrorsByItemId.Keys, Does.Contain ("NewRefreshToken"));
-		Assert.That (result.ConfigurationErrorsByItemId.Keys, Does.Not.Contain ("RefreshToken"));
+		Assert.That (result.ConfigurationErrorsByItemId.Keys, Does.Contain ("RefreshToken"));
+		Assert.That (result.ConfigurationErrorsByItemId.Keys, Does.Not.Contain ("AuthorizationData"));
 		Assert.That (Field ("_refreshCancellationTokenSource").GetValue (_driver), Is.Null);
 		}
 	[TestCase (0, true)]

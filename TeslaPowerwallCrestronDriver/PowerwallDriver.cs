@@ -251,7 +251,7 @@ public sealed partial class TeslaPowerwallDriver : ReflectedAttributeDriverEntit
 		// surfaces via CloudTokensRefreshed) a fresh access token from RefreshToken alone on every connect, so
 		// RefreshToken is the only credential the driver needs.
 		string suppliedClientId = GetString (values, "ClientId");
-		string suppliedRefreshToken = GetString (values, "RefreshToken");
+		string suppliedRefreshToken = GetString (values, PowerwallConfigurationController.AuthorizationId);
 		string siteId = GetString (values, "SiteId") ?? _pendingSiteId;
 		int refreshInterval = GetInteger (values, "RefreshIntervalSeconds") ?? _pendingRefreshIntervalSeconds;
 
