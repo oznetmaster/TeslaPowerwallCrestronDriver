@@ -132,7 +132,7 @@ public sealed partial class TeslaPowerwallDriver : ReflectedAttributeDriverEntit
 			 (level, message) => _logger?.Log (_logControllerId, level, message));
 
 		var configurationArgs = DataDrivenConfigurationControllerArgs.FromResources (creationArgs, resources, ControllerId);
-		ConfigurationController = new DelegateDataDrivenConfigurationController (configurationArgs, ApplyConfigurationItems, null, null);
+		ConfigurationController = new PowerwallConfigurationController (configurationArgs, ApplyConfigurationItems);
 
 		_uiDefinition = UiDefinitionProperty.LoadFromDirectoryIfExists (creationArgs.DriverDataDirectoryPath, resources.InitLogger, LogEntryLevel.Error);
 		if (_uiDefinition != null)
@@ -198,7 +198,7 @@ public sealed partial class TeslaPowerwallDriver : ReflectedAttributeDriverEntit
 		}
 
 	/// <summary>Gets the controller that persists installer settings and rotated tokens.</summary>
-	internal DataDrivenConfigurationController ConfigurationController
+	internal PowerwallConfigurationController ConfigurationController
 		{
 		get;
 		}
@@ -264,6 +264,8 @@ public sealed partial class TeslaPowerwallDriver : ReflectedAttributeDriverEntit
 		// and cannot simply be carried forward, so a fresh RefreshToken must be supplied in this same update.
 		bool clientIdChanged = !string.Equals (_clientId ?? string.Empty, clientId ?? string.Empty, StringComparison.Ordinal);
 		string refreshToken = clientIdChanged ? suppliedRefreshToken : (suppliedRefreshToken ?? _pendingRefreshToken);
+		if (clientIdChanged && !string.IsNullOrEmpty (_refreshToken) && string.Equals (refreshToken, _refreshToken, StringComparison.Ordinal))
+			refreshToken = null;
 
 		_pendingClientId = clientId ?? string.Empty;
 		_pendingRefreshToken = refreshToken ?? string.Empty;

@@ -174,7 +174,7 @@ The major version marks this required configuration step. An automatic, unattend
 | Field | Description |
 |---|---|
 | Tesla Fleet API Client ID | Optional. Leave blank to use the Tesla Owner API. Set to a Tesla Fleet API application Client ID to use the Tesla Fleet API instead — when set, the refresh token below must be a Fleet API refresh token, and Storm Watch is unavailable. |
-| Tesla Refresh Token | Required for Cloud or explicitly enabled cloud history; otherwise unused. OAuth refresh token for the Tesla account — an Owner API refresh token if Client ID above is blank, or a Fleet API refresh token if it is set. See [Obtaining a Tesla Refresh Token](#obtaining-a-tesla-refresh-token) below. |
+| Tesla Refresh Token | Required when first setting up Cloud or explicitly enabling cloud history without saved authorization. Leave this replacement field blank to retain existing authorization. Enter an Owner API refresh token if the Client ID above is blank, or a Fleet API refresh token if it is set. See [Obtaining a Tesla Refresh Token](#obtaining-a-tesla-refresh-token) below. |
 | Tesla Energy Site ID | In Cloud mode: numeric ID or exact site name; blank selects the account's default site. For cloud history with local access: required exact numeric ID of the same physical site. |
 | Cloud Refresh Interval Seconds | Delay after completed cloud reads, or between optional history refreshes in local mode. 30–3600 seconds; default 60. |
 | Connection | Cloud (existing default), Gateway, or Signed LAN. Local access works over Ethernet or home-network Wi-Fi. |

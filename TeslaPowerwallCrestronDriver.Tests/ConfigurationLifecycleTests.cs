@@ -42,18 +42,38 @@ public sealed class ConfigurationLifecycleTests
 	private ConfigurationItemErrors Apply (Dictionary<string, DriverEntityValue?> values, bool clear = false) =>
 		(ConfigurationItemErrors)typeof (TeslaPowerwallDriver).GetMethod ("ApplyConfigurationItems", BindingFlags.Instance | BindingFlags.NonPublic).Invoke (
 			_driver, new object[] { clear ? DataDrivenConfigurationController.ApplyConfigurationAction.ClearValues : DataDrivenConfigurationController.ApplyConfigurationAction.ApplyAll, null, values });
-	[TestCase ("")]
-	[TestCase ("new-application")]
-	public void ChangingAuthenticationModeOrApplication_CannotReusePriorToken (string clientId)
+	[TestCase ("", false)]
+	[TestCase ("new-application", false)]
+	[TestCase ("", true)]
+	[TestCase ("new-application", true)]
+	public void ChangingAuthenticationModeOrApplication_CannotReusePriorToken (string clientId, bool resubmitPriorToken)
 		{
 		foreach (string field in new[] { "_clientId", "_pendingClientId" })
 			Field (field).SetValue (_driver, "old-application");
 		foreach (string field in new[] { "_refreshToken", "_pendingRefreshToken" })
 			Field (field).SetValue (_driver, "synthetic-old-token");
-		var errors = Apply (new Dictionary<string, DriverEntityValue?> { ["ClientId"] = new DriverEntityValue (clientId) });
+		var values = new Dictionary<string, DriverEntityValue?> { ["ClientId"] = new DriverEntityValue (clientId) };
+		if (resubmitPriorToken)
+			values["RefreshToken"] = new DriverEntityValue ("synthetic-old-token");
+		var errors = Apply (values);
 		Assert.That (errors.ConfigurationErrorsByItemId.ContainsKey ("RefreshToken"), Is.True);
 		Assert.That (Field ("_refreshToken").GetValue (_driver), Is.EqualTo ("synthetic-old-token"), "A rejected edit must leave active configuration intact.");
 		Assert.That (Field ("_pendingRefreshToken").GetValue (_driver), Is.EqualTo (string.Empty));
+		Assert.That (Field ("_refreshCancellationTokenSource").GetValue (_driver), Is.Null);
+		}
+
+	[Test]
+	public void MissingAuthorizationIsReportedOnInstallerPrompt ()
+		{
+		var controller = _driver.ConfigurationController;
+		var step = controller.GetFirstConfigurationStep ();
+		var result = controller.ApplyConfigurationStep (step.Id, new Dictionary<string, string>
+			{
+			["ConnectionMode"] = "Cloud",
+			["NewRefreshToken"] = string.Empty
+			});
+		Assert.That (result.ConfigurationErrorsByItemId.Keys, Does.Contain ("NewRefreshToken"));
+		Assert.That (result.ConfigurationErrorsByItemId.Keys, Does.Not.Contain ("RefreshToken"));
 		Assert.That (Field ("_refreshCancellationTokenSource").GetValue (_driver), Is.Null);
 		}
 	[TestCase (0, true)]

@@ -112,12 +112,25 @@
       },
       {
         "Id": "RefreshToken",
-        "Title": "Tesla Refresh Token",
-        "Description": "OAuth refresh token for the Tesla account, obtained using an external setup tool. This is an Owner API refresh token unless a Client ID is also provided above, in which case it must be a Fleet API refresh token. The library automatically obtains and renews the access token from this refresh token on every connection; the driver updates this value here if Tesla rotates it. Note: changing the Client ID above invalidates this cached value, so a matching new refresh token must be entered whenever the Client ID is added, removed, or changed. Optional when local access is selected; leave blank for no cloud activity.",
+        "Title": "Tesla Authorization Data",
+        "Description": "Internal persistent Tesla refresh token. The driver updates it when Tesla rotates the token.",
         "Required": false,
         "Persistent": true,
         "Masked": true,
-        "ValueType": "String"
+        "ValueType": "String",
+        "UsageContext": "Data",
+        "Availability": "Always"
+      },
+      {
+        "Id": "NewRefreshToken",
+        "Title": "Tesla Refresh Token",
+        "Description": "Enter a newly issued Tesla OAuth refresh token to authorize or reauthorize the selected account. Leave blank to retain the saved authorization. A Fleet token must match the configured Client ID.",
+        "Required": false,
+        "Persistent": false,
+        "Masked": true,
+        "ValueType": "String",
+        "UsageContext": "Generic.Prompt",
+        "Availability": "Always"
       },
       {
         "Id": "SiteId",
@@ -147,6 +160,7 @@
           "UseCloudHistory",
           "ClientId",
           "RefreshToken",
+          "NewRefreshToken",
           "SiteId",
           "RefreshIntervalSeconds",
           "LocalHost",
