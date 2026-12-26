@@ -84,14 +84,18 @@
 		<LocalCrestronSdkLibDir Condition="'$(LocalCrestronSdkLibDir)' == ''">$(CRESTRON_DRIVER_SDK_LIBRARIES)</LocalCrestronSdkLibDir>
 		<LocalNet472ReferenceAssemblies Condition="'$(LocalNet472ReferenceAssemblies)' == ''">$(NET472_REFERENCE_ASSEMBLIES)</LocalNet472ReferenceAssemblies>
 		<LocalNetFxRuntimeDir Condition="'$(LocalNetFxRuntimeDir)' == ''">$(NETFX_RUNTIME_DIR)</LocalNetFxRuntimeDir>
+		<BuildPowerShellExe Condition="'$(BuildPowerShellExe)' == ''">pwsh</BuildPowerShellExe>
 		<ManifestUtilExe Condition="'$(ManifestUtilExe)' == ''">ManifestUtil.exe</ManifestUtilExe>
+		<SubmissionDependencyNotices>$(MSBuildProjectDirectory)\..\dependency-notices.json</SubmissionDependencyNotices>
+		<DependencyNoticesToolDirectory>$(MSBuildProjectDirectory)\..\artifacts\devtools-1.37.0</DependencyNoticesToolDirectory>
+		<DependencyNoticesConsole>$(DependencyNoticesToolDirectory)\console\CrestronHomeDevTools.Console.exe</DependencyNoticesConsole>
 		<MergeDependenciesContinueOnError Condition="'$(MergeDependenciesContinueOnError)' == ''">false</MergeDependenciesContinueOnError>
 		<PackageDriverContinueOnError Condition="'$(PackageDriverContinueOnError)' == ''">false</PackageDriverContinueOnError>
 		<PackageDriverIgnoreExitCode Condition="'$(PackageDriverIgnoreExitCode)' == ''">false</PackageDriverIgnoreExitCode>
 	</PropertyGroup>
 
 	<Target Name="BumpDriverVersion" BeforeTargets="BeforeBuild" DependsOnTargets="ValidateCrestronSubmission" Condition="'$(BuildForTests)' != 'true' And '$(DesignTimeBuild)' != 'true'">
-		<Exec Command="pwsh -NoProfile -NonInteractive -File &quot;$(MSBuildProjectDirectory)\BumpDriverVersion.ps1&quot; -ManifestPath &quot;$(MSBuildProjectDirectory)\TeslaPowerwallCrestronDriver.json&quot; -Configuration &quot;$(Configuration)&quot; -ReleaseVersion &quot;$(DriverReleaseVersion)&quot;" />
+		<Exec Command="&quot;$(BuildPowerShellExe)&quot; -NoProfile -NonInteractive -File &quot;$(MSBuildProjectDirectory)\BumpDriverVersion.ps1&quot; -ManifestPath &quot;$(MSBuildProjectDirectory)\TeslaPowerwallCrestronDriver.json&quot; -Configuration &quot;$(Configuration)&quot; -ReleaseVersion &quot;$(DriverReleaseVersion)&quot;" />
 	</Target>
 
 	<Target Name="MergeDependencies" AfterTargets="Build" Condition="'$(BuildForTests)' != 'true'">
@@ -105,8 +109,8 @@
             <MergeInputs Include="@(ReferenceCopyLocalPaths)" Condition="'%(Extension)' == '.dll' And !$([System.String]::Copy('%(ReferenceCopyLocalPaths.NuGetPackageId)').ToLowerInvariant().StartsWith('crestron.'))" />
         </ItemGroup>
         <WriteLinesToFile File="$(TargetDir)merge_inputs.txt" Lines="@(MergeInputs->'%(FullPath)')" Overwrite="true" />
-        <Exec Command="pwsh -NoProfile -NonInteractive -File &quot;$(MSBuildProjectDirectory)\ILRepackMerge.ps1&quot; -TargetPath &quot;$(TargetPath)&quot; -OutputPath &quot;$(MergedDriverPath)&quot; -InputListFile &quot;$(TargetDir)merge_inputs.txt&quot; -LibDir &quot;$(TargetDir.TrimEnd('\'))&quot; -SdkLibDir &quot;$(LocalCrestronSdkLibDir)&quot; -FxRefDir &quot;$(LocalNet472ReferenceAssemblies)&quot; -FxRuntimeDir &quot;$(LocalNetFxRuntimeDir)&quot; -ToolDirectory &quot;$(IlRepackToolDirectory)&quot;" ContinueOnError="$(MergeDependenciesContinueOnError)" />
-        <Exec Command="pwsh -NoProfile -NonInteractive -File &quot;$(MSBuildProjectDirectory)\PatchMergedAssembly.ps1&quot; -AssemblyPath &quot;$(MergedDriverPath)&quot; -OutputPath &quot;$(TargetDir)patched\$(AssemblyName).dll&quot; -CecilPath &quot;$(IlRepackToolDirectory)\Mono.Cecil.dll&quot; -InputListFile &quot;$(TargetDir)merge_inputs.txt&quot; -ManifestPath &quot;$(MSBuildProjectDirectory)\TeslaPowerwallCrestronDriver.json&quot;" ContinueOnError="false" />
+        <Exec Command="&quot;$(BuildPowerShellExe)&quot; -NoProfile -NonInteractive -File &quot;$(MSBuildProjectDirectory)\ILRepackMerge.ps1&quot; -TargetPath &quot;$(TargetPath)&quot; -OutputPath &quot;$(MergedDriverPath)&quot; -InputListFile &quot;$(TargetDir)merge_inputs.txt&quot; -LibDir &quot;$(TargetDir.TrimEnd('\'))&quot; -SdkLibDir &quot;$(LocalCrestronSdkLibDir)&quot; -FxRefDir &quot;$(LocalNet472ReferenceAssemblies)&quot; -FxRuntimeDir &quot;$(LocalNetFxRuntimeDir)&quot; -ToolDirectory &quot;$(IlRepackToolDirectory)&quot;" ContinueOnError="$(MergeDependenciesContinueOnError)" />
+        <Exec Command="&quot;$(BuildPowerShellExe)&quot; -NoProfile -NonInteractive -File &quot;$(MSBuildProjectDirectory)\PatchMergedAssembly.ps1&quot; -AssemblyPath &quot;$(MergedDriverPath)&quot; -OutputPath &quot;$(TargetDir)patched\$(AssemblyName).dll&quot; -CecilPath &quot;$(IlRepackToolDirectory)\Mono.Cecil.dll&quot; -InputListFile &quot;$(TargetDir)merge_inputs.txt&quot; -ManifestPath &quot;$(MSBuildProjectDirectory)\TeslaPowerwallCrestronDriver.json&quot;" ContinueOnError="false" />
 	</Target>
 
 	<Target Name="PackageDriver" AfterTargets="MergeDependencies" Condition="'$(BuildForTests)' != 'true'">
@@ -117,8 +121,12 @@
 			<IncludeInPkgFiles Remove="@(IncludeInPkgFiles)" Condition="'%(IncludeInPkgFiles.Extension)' == '.pdf'" />
 		</ItemGroup>
 		<Copy SourceFiles="@(IncludeInPkgFiles)" DestinationFiles="@(IncludeInPkgFiles->'$(TargetDir)patched\IncludeInPkg\%(RecursiveDir)%(Filename)%(Extension)')" />
+		<Exec Condition="'$(CrestronSubmission)' != 'true'" Command="&quot;$(BuildPowerShellExe)&quot; -NoProfile -NonInteractive -File &quot;$(MSBuildProjectDirectory)\..\build\Ensure-DependencyNoticesConsole.ps1&quot; -ToolDirectory &quot;$(DependencyNoticesToolDirectory)&quot;" />
+		<Delete Condition="'$(CrestronSubmission)' != 'true'" Files="$(TargetDir)notices-receipt.json;$(TargetDir)packaged-notices.json" />
+		<Exec Condition="'$(CrestronSubmission)' != 'true'" Command="&quot;$(DependencyNoticesConsole)&quot; submission dependency-notices stage --manifest &quot;$(SubmissionDependencyNotices)&quot; --merge-inputs &quot;$(TargetDir)merge_inputs.txt&quot; --driver-assembly &quot;$(TargetPath)&quot; --include-directory &quot;$(TargetDir)patched\IncludeInPkg&quot; --receipt &quot;$(TargetDir)notices-receipt.json&quot;" />
 		<CallTarget Targets="StageSubmissionHelp" Condition="'$(CrestronSubmission)' == 'true'" />
 		<Exec Command="&quot;$(ManifestUtilExe)&quot; --file &quot;$(TargetDir)patched\$(AssemblyName).dll&quot; --lib &quot;$(TargetDir.TrimEnd('\'))&quot; --output &quot;$(TargetDir.TrimEnd('\'))&quot;" ContinueOnError="$(PackageDriverContinueOnError)" IgnoreExitCode="$(PackageDriverIgnoreExitCode)" />
+		<Exec Condition="'$(CrestronSubmission)' != 'true'" Command="&quot;$(DependencyNoticesConsole)&quot; submission dependency-notices verify --manifest &quot;$(SubmissionDependencyNotices)&quot; --merge-inputs &quot;$(TargetDir)merge_inputs.txt&quot; --driver-assembly &quot;$(TargetPath)&quot; --receipt &quot;$(TargetDir)notices-receipt.json&quot; --package &quot;$(TargetDir)$(AssemblyName).pkg&quot; --report &quot;$(TargetDir)packaged-notices.json&quot;" />
 		<CallTarget Targets="VerifySubmissionHelp" Condition="'$(CrestronSubmission)' == 'true'" />
 	</Target>
 
@@ -128,7 +136,7 @@
 			<DeployScriptPath>$(MSBuildProjectDirectory)\Deploy.ps1</DeployScriptPath>
 		</PropertyGroup>
 		<Message Text="Deploying $(AssemblyName).pkg to $(CrestronHomeIP)..." Importance="High" />
-		<Exec Command="pwsh -NoProfile -NonInteractive -File &quot;$(DeployScriptPath)&quot; -PkgFile &quot;$(PkgFile)&quot; -ProjectUserFile &quot;$(MSBuildProjectFullPath).user&quot;" />
+		<Exec Command="&quot;$(BuildPowerShellExe)&quot; -NoProfile -NonInteractive -File &quot;$(DeployScriptPath)&quot; -PkgFile &quot;$(PkgFile)&quot; -ProjectUserFile &quot;$(MSBuildProjectFullPath).user&quot;" />
 	</Target>
 
 	<Target Name="ValidateNuGetPkgInput" BeforeTargets="GenerateNuspec" Condition="'$(IsPacking)' == 'true'">

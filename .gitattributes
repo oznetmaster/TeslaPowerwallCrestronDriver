@@ -68,3 +68,4 @@ tools/Test-PublicDriverArtifacts.ps1 text eol=lf
 build/shared/driver-versioning/** text eol=lf
 build/shared/test-coverage/** text eol=lf
 build/shared/driver-packaging/** text eol=lf
+dependency-notices-documents/** -text whitespace=-blank-at-eol,-blank-at-eof

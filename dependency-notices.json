@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "driverNoticeIds": [
+    "driver-license"
+  ],
+  "documents": [
+    {
+      "id": "driver-license",
+      "path": "dependency-notices-documents/driver-license.txt",
+      "sha256": "49874651e22000500748fcfc495010da028decd0e2e4532570212f4003a22789",
+      "source": "https://github.com/oznetmaster/TeslaPowerwallCrestronDriver/blob/master/LICENSE"
+    },
+    {
+      "id": "license-35cd01f9fe9a",
+      "path": "dependency-notices-documents/license-35cd01f9fe9a.txt",
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+      "source": "https://github.com/protocolbuffers/protobuf/blob/35cd01f9fe9afbeea38cc7b979a3b6bfcde82c03/LICENSE"
+    },
+    {
+      "id": "license-562ca644a750",
+      "path": "dependency-notices-documents/license-562ca644a750.txt",
+      "sha256": "634aa3fcd5108b2fbad705b269f0c5adadab529d8567a30d7968573459fb56b3",
+      "source": "https://github.com/HugoRoss/Hafner.Compatibility.Packages/blob/562ca644a750f7c9ed151d66df578ddfe834c10e/LICENSE"
+    },
+    {
+      "id": "license-93ad6f55f303",
+      "path": "dependency-notices-documents/license-93ad6f55f303.txt",
+      "sha256": "634aa3fcd5108b2fbad705b269f0c5adadab529d8567a30d7968573459fb56b3",
+      "source": "https://github.com/HugoRoss/Hafner.Compatibility.Packages/blob/93ad6f55f303af89ecd5426fa786ef87800c2787/LICENSE"
+    },
+    {
+      "id": "license-f66d4e5f37c5",
+      "path": "dependency-notices-documents/license-f66d4e5f37c5.txt",
+      "sha256": "634aa3fcd5108b2fbad705b269f0c5adadab529d8567a30d7968573459fb56b3",
+      "source": "https://github.com/HugoRoss/Hafner.Compatibility.Packages/blob/f66d4e5f37c5bcd3bd1eeeadfc27c19395bd419e/LICENSE"
+    },
+    {
+      "id": "license-8ef0b559e238",
+      "path": "dependency-notices-documents/license-8ef0b559e238.txt",
+      "sha256": "634aa3fcd5108b2fbad705b269f0c5adadab529d8567a30d7968573459fb56b3",
+      "source": "https://github.com/HugoRoss/Hafner.Compatibility.Packages/blob/8ef0b559e2383f0f6c38a2fd95990306d2098aeb/LICENSE"
+    },
+    {
+      "id": "license-0193259af849",
+      "path": "dependency-notices-documents/license-0193259af849.txt",
+      "sha256": "634aa3fcd5108b2fbad705b269f0c5adadab529d8567a30d7968573459fb56b3",
+      "source": "https://github.com/HugoRoss/Hafner.Compatibility.Packages/blob/0193259af849028a518289583ba4f88070f8bf64/LICENSE"
+    },
+    {
+      "id": "license-e08289a2da4a",
+      "path": "dependency-notices-documents/license-e08289a2da4a.txt",
+      "sha256": "634aa3fcd5108b2fbad705b269f0c5adadab529d8567a30d7968573459fb56b3",
+      "source": "https://github.com/HugoRoss/Hafner.Compatibility.MetaPackage/blob/e08289a2da4abfaac9b739a7987a74f6daf0622f/LICENSE"
+    },
+    {
+      "id": "license-70751fcf866e",
+      "path": "dependency-notices-documents/license-70751fcf866e.txt",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+      "source": "https://github.com/dotnet/dotnet/blob/70751fcf866e05a69b085a8d9e233b5da81aef80/LICENSE.TXT"
+    },
+    {
+      "id": "notice-30223b42688d",
+      "path": "dependency-notices-documents/notice-30223b42688d.txt",
+      "sha256": "30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
+      "source": "https://www.nuget.org/packages/Microsoft.Bcl.AsyncInterfaces/10.0.16"
+    },
+    {
+      "id": "license-d0c2a5a83211",
+      "path": "dependency-notices-documents/license-d0c2a5a83211.txt",
+      "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+      "source": "https://github.com/dotnet/maintenance-packages/blob/d0c2a5a83211e271826172a6b0510c25a52dbd53/LICENSE"
+    },
+    {
+      "id": "license-901ca9412484",
+      "path": "dependency-notices-documents/license-901ca9412484.txt",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+      "source": "https://github.com/dotnet/dotnet/blob/901ca941248413c79832d2fdbd709da0c4386353/LICENSE.TXT"
+    },
+    {
+      "id": "notice-6d15e10a101c",
+      "path": "dependency-notices-documents/notice-6d15e10a101c.txt",
+      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+      "source": "https://www.nuget.org/packages/Microsoft.Bcl.Memory/10.0.9"
+    },
+    {
+      "id": "license-95017c711e6a",
+      "path": "dependency-notices-documents/license-95017c711e6a.txt",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+      "source": "https://github.com/dotnet/dotnet/blob/95017c711e6afc1085133d440e42b4bd78155701/LICENSE.TXT"
+    },
+    {
+      "id": "license-6b84308c9ad0",
+      "path": "dependency-notices-documents/license-6b84308c9ad0.txt",
+      "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+      "source": "https://github.com/dotnet/maintenance-packages/blob/6b84308c9ad012f53240d72c1d716d7e42546483/LICENSE"
+    },
+    {
+      "id": "license-f62ca0009b03",
+      "path": "dependency-notices-documents/license-f62ca0009b03.txt",
+      "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+      "source": "https://github.com/dotnet/maintenance-packages/blob/f62ca0009b038cab4725a720f386623a969d73ad/LICENSE"
+    },
+    {
+      "id": "license-bf167353e62b",
+      "path": "dependency-notices-documents/license-bf167353e62b.txt",
+      "sha256": "0410c5e1e4a1e1001d87ec0c9895f2c76327529efd7e88504dc142b204372ada",
+      "source": "https://github.com/oznetmaster/TeslaPowerwallLibrary/blob/bf167353e62b3b8f2af03bf31a57c5c1bc3ee5cb/TeslaPowerwallLibrary/LICENSE"
+    },
+    {
+      "id": "notice-fb1bf8a6ca81",
+      "path": "dependency-notices-documents/notice-fb1bf8a6ca81.txt",
+      "sha256": "fb1bf8a6ca81a1c41d62cb0b7cdc983b380bbd20be02958e9c6245616ce4a96d",
+      "source": "https://www.nuget.org/packages/TeslaPowerwallLibrary/2.6.1"
+    },
+    {
+      "id": "license-96e95091cd4f",
+      "path": "dependency-notices-documents/license-96e95091cd4f.txt",
+      "sha256": "daea8b7f1b2bab48ea12ad50b0ce91634669d99d7dd0cb64aed8dffeeef69ed3",
+      "source": "https://github.com/aaubry/YamlDotNet/blob/96e95091cd4f554fe0e6b5adfdd78032aed87272/LICENSE.txt"
+    }
+  ],
+  "components": [
+    {
+      "assembly": "Google.Protobuf.dll",
+      "sha256": "452bcd1ae7a4ba8245702b3b07e0a3a15120090e2c74295dac3e9d1199c7f45d",
+      "packageId": "Google.Protobuf",
+      "packageVersion": "3.35.1",
+      "license": "BSD-3-Clause",
+      "copyright": "Copyright 2015, Google Inc.",
+      "noticeIds": [
+        "license-35cd01f9fe9a"
+      ]
+    },
+    {
+      "assembly": "Hafner.Compatibility.CallerInformationAttributes.G2.dll",
+      "sha256": "aa8a463f94c4a72539d8b263ab2a234bcd4e53bf45ef965553ca85601023eb60",
+      "packageId": "Hafner.Compatibility.CallerInformationAttributes.G2",
+      "packageVersion": "1.0.0",
+      "license": "MIT",
+      "copyright": "Copyright (C) 2025 by Christoph Hafner",
+      "noticeIds": [
+        "license-562ca644a750"
+      ]
+    },
+    {
+      "assembly": "Hafner.Compatibility.ConstantExpectedAttribute.dll",
+      "sha256": "fe679285089dcd602ace1af59f94fce66b8deba14602e9a43ea24413ca8a11c2",
+      "packageId": "Hafner.Compatibility.ConstantExpectedAttribute",
+      "packageVersion": "2.0.0",
+      "license": "MIT",
+      "copyright": "Copyright (C) 2022 - 2024 by Christoph Hafner",
+      "noticeIds": [
+        "license-93ad6f55f303"
+      ]
+    },
+    {
+      "assembly": "Hafner.Compatibility.DynamicallyAccessedMembersAttribute.dll",
+      "sha256": "f7dbdfea2f14045203cfd2470e5325053e0d1f5cf5b7250efe13e2865783b8ea",
+      "packageId": "Hafner.Compatibility.DynamicallyAccessedMembersAttribute",
+      "packageVersion": "1.1.3",
+      "license": "MIT",
+      "copyright": "Copyright (C) 2024 - 2025 by Christoph Hafner",
+      "noticeIds": [
+        "license-f66d4e5f37c5"
+      ]
+    },
+    {
+      "assembly": "Hafner.Compatibility.ExperimentalAttribute.dll",
+      "sha256": "b65aae3dde1ab075fdbd873b7bc54bab401eb4098458782779994cef8b01fca5",
+      "packageId": "Hafner.Compatibility.ExperimentalAttribute",
+      "packageVersion": "1.0.0",
+      "license": "MIT",
+      "copyright": "Copyright (C) 2024 by Christoph Hafner",
+      "noticeIds": [
+        "license-8ef0b559e238"
+      ]
+    },
+    {
+      "assembly": "Hafner.Compatibility.FeatureGuardAttribute.dll",
+      "sha256": "b0531f0cec6c09bea85bbb4d5ced6b024d2bcb2cc786cfd7bbcfb634f17fc97a",
+      "packageId": "Hafner.Compatibility.FeatureGuardAttribute",
+      "packageVersion": "1.0.0",
+      "license": "MIT",
+      "copyright": "Copyright (C) 2024 by Christoph Hafner",
+      "noticeIds": [
+        "license-0193259af849"
+      ]
+    },
+    {
+      "assembly": "Hafner.Compatibility.MetaPackage.dll",
+      "sha256": "831cfb26d556c0c0c935ee43a7f4ad0c0ef76c935f2fc6ec5cd2ad9617f6e5b4",
+      "packageId": "Hafner.Compatibility.MetaPackage",
+      "packageVersion": "1.9.0",
+      "license": "MIT",
+      "copyright": "Copyright (C) 2023 - 2025 by Christoph Hafner",
+      "noticeIds": [
+        "license-e08289a2da4a"
+      ]
+    },
+    {
+      "assembly": "Hafner.Compatibility.NullableReferenceTypeAttributes.G1.dll",
+      "sha256": "a58f1499d1ef37c064d9e0774012c6fb87b5dd011f69af3c178516d0a4a9588b",
+      "packageId": "Hafner.Compatibility.NullableReferenceTypeAttributes.G1",
+      "packageVersion": "1.0.3",
+      "license": "MIT",
+      "copyright": "Copyright (C) 2022 - 2024 by Christoph Hafner",
+      "noticeIds": [
+        "license-93ad6f55f303"
+      ]
+    },
+    {
+      "assembly": "Hafner.Compatibility.NullableReferenceTypeAttributes.G2.dll",
+      "sha256": "6c10a8e680e52580c4b3a62020fb9eaf1b3cfc234c22d64350328915dbff5eaf",
+      "packageId": "Hafner.Compatibility.NullableReferenceTypeAttributes.G2",
+      "packageVersion": "1.0.3",
+      "license": "MIT",
+      "copyright": "Copyright (C) 2022 - 2024 by Christoph Hafner",
+      "noticeIds": [
+        "license-93ad6f55f303"
+      ]
+    },
+    {
+      "assembly": "Hafner.Compatibility.NullableReferenceTypeAttributes.G3.dll",
+      "sha256": "ba10d998bbe02372790a6a4e4876b376c520fab4b1f9aca94a86a7cca3c353a5",
+      "packageId": "Hafner.Compatibility.NullableReferenceTypeAttributes.G3",
+      "packageVersion": "1.0.3",
+      "license": "MIT",
+      "copyright": "Copyright (C) 2022 - 2024 by Christoph Hafner",
+      "noticeIds": [
+        "license-93ad6f55f303"
+      ]
+    },
+    {
+      "assembly": "Microsoft.Bcl.AsyncInterfaces.dll",
+      "sha256": "b5befab67f602a4b971111a5d060a1372b46b9a6f22e03c0a717810f73476934",
+      "packageId": "Microsoft.Bcl.AsyncInterfaces",
+      "packageVersion": "10.0.16",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-70751fcf866e",
+        "notice-30223b42688d"
+      ]
+    },
+    {
+      "assembly": "Microsoft.Bcl.HashCode.dll",
+      "sha256": "3a4e851ee5fc0f6182aa5a3d65dc56fcd6979b65334b5c3b92fbdc791457c0ab",
+      "packageId": "Microsoft.Bcl.HashCode",
+      "packageVersion": "6.0.0",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-d0c2a5a83211"
+      ]
+    },
+    {
+      "assembly": "Microsoft.Bcl.Memory.dll",
+      "sha256": "8bd8fabcb87c24939fcbcdaeb331b455146253bbed40c4f69cb3eb0f4435bc46",
+      "packageId": "Microsoft.Bcl.Memory",
+      "packageVersion": "10.0.9",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-901ca9412484",
+        "notice-6d15e10a101c"
+      ]
+    },
+    {
+      "assembly": "Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "sha256": "bebe73dcc4667ef7103f470e6346677fe8fa5e6d6f62cc1ddd9b45fe766499e0",
+      "packageId": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "packageVersion": "10.0.12",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-95017c711e6a",
+        "notice-6d15e10a101c"
+      ]
+    },
+    {
+      "assembly": "Microsoft.Extensions.Logging.Abstractions.dll",
+      "sha256": "2ffe4217a536b447ba35ca5b6ad79b3a43dd3041dab07b266615780786a33c17",
+      "packageId": "Microsoft.Extensions.Logging.Abstractions",
+      "packageVersion": "10.0.12",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-95017c711e6a",
+        "notice-6d15e10a101c"
+      ]
+    },
+    {
+      "assembly": "System.Buffers.dll",
+      "sha256": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3",
+      "packageId": "System.Buffers",
+      "packageVersion": "4.6.1",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-6b84308c9ad0"
+      ]
+    },
+    {
+      "assembly": "System.Diagnostics.DiagnosticSource.dll",
+      "sha256": "07f1825f419f32f83c59a45acd491a9e8c6bdc3a4a37fc27f7cae27876b95a20",
+      "packageId": "System.Diagnostics.DiagnosticSource",
+      "packageVersion": "10.0.12",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-95017c711e6a",
+        "notice-6d15e10a101c"
+      ]
+    },
+    {
+      "assembly": "System.IO.Pipelines.dll",
+      "sha256": "2134656fbb0a8700ebc0456f8a209ab6bb8fc937e968111467cf25835f6976af",
+      "packageId": "System.IO.Pipelines",
+      "packageVersion": "10.0.16",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-70751fcf866e",
+        "notice-30223b42688d"
+      ]
+    },
+    {
+      "assembly": "System.Memory.dll",
+      "sha256": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d",
+      "packageId": "System.Memory",
+      "packageVersion": "4.6.3",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-f62ca0009b03"
+      ]
+    },
+    {
+      "assembly": "System.Numerics.Vectors.dll",
+      "sha256": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9",
+      "packageId": "System.Numerics.Vectors",
+      "packageVersion": "4.6.1",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-6b84308c9ad0"
+      ]
+    },
+    {
+      "assembly": "System.Runtime.CompilerServices.Unsafe.dll",
+      "sha256": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf",
+      "packageId": "System.Runtime.CompilerServices.Unsafe",
+      "packageVersion": "6.1.2",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-f62ca0009b03"
+      ]
+    },
+    {
+      "assembly": "System.Security.Cryptography.ProtectedData.dll",
+      "sha256": "afc8d8158f58601eca0e1ea57cd1b041a4049ab1919bfedf2b521b7ff07e2b0b",
+      "packageId": "System.Security.Cryptography.ProtectedData",
+      "packageVersion": "10.0.9",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-901ca9412484",
+        "notice-6d15e10a101c"
+      ]
+    },
+    {
+      "assembly": "System.Text.Encodings.Web.dll",
+      "sha256": "c63279166ab2aa3d0b23ae718b46f6d209c7a49c8769601799c9bd086d3dc9fd",
+      "packageId": "System.Text.Encodings.Web",
+      "packageVersion": "10.0.16",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-70751fcf866e",
+        "notice-30223b42688d"
+      ]
+    },
+    {
+      "assembly": "System.Text.Json.dll",
+      "sha256": "71a3e2e279cf870a8a7bf1efb2483b76cd0383fbe515f4a1926b5a87e15332b3",
+      "packageId": "System.Text.Json",
+      "packageVersion": "10.0.16",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-70751fcf866e",
+        "notice-30223b42688d"
+      ]
+    },
+    {
+      "assembly": "System.Threading.Tasks.Extensions.dll",
+      "sha256": "af4e13ef418fd89b432de20cd1dfb7fa10a7179c8dd049c9856316e50c5949ca",
+      "packageId": "System.Threading.Tasks.Extensions",
+      "packageVersion": "4.6.3",
+      "license": "MIT",
+      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "license-f62ca0009b03"
+      ]
+    },
+    {
+      "assembly": "TeslaPowerwallLibrary.dll",
+      "sha256": "bbd781d1d9d6fc03818bfcde97b81789ce3af1b45f7a60326c877dc15b476900",
+      "packageId": "TeslaPowerwallLibrary",
+      "packageVersion": "2.6.1",
+      "license": "MIT",
+      "copyright": "Copyright © 2026 Neil Colvin",
+      "noticeIds": [
+        "license-bf167353e62b",
+        "notice-fb1bf8a6ca81"
+      ]
+    },
+    {
+      "assembly": "YamlDotNet.dll",
+      "sha256": "4adb2cb562a3c418c584d1203d29a1431398ce454aa92fb6272545d6acb792cb",
+      "packageId": "YamlDotNet",
+      "packageVersion": "18.1.2",
+      "license": "MIT",
+      "copyright": "Copyright (c) Antoine Aubry and contributors",
+      "noticeIds": [
+        "license-96e95091cd4f"
+      ]
+    }
+  ]
+}
