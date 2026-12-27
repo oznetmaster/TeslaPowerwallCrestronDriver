@@ -8,6 +8,7 @@ This changelog records shipped features, fixes, compatibility and runtime depend
 
 - Preserve the saved Tesla authorization and existing configuration when the installer opens or saves driver settings. Legacy refresh tokens migrate to a separate persistent authorization data field, and subsequent Tesla token rotations update that data field.
 - The installer refresh-token field opens blank. Leave it blank to retain working authorization, or enter a replacement token when deliberately changing authorization.
+- Complete the one-time authorization migration after updating an existing installation by opening its configuration, retaining all current settings, leaving the Tesla Refresh Token field blank and saving. This clears the configuration review flag and preserves the working authorization.
 - Use TeslaPowerwallLibrary 2.6.1 in the driver and local provisioning tool, including reconnect, Fleet retry/caching and TEDAPI telemetry compatibility fixes for gateway firmware 27.2.0. Update YamlDotNet to 18.1.2 and retain System.Text.Json and Microsoft.Bcl.AsyncInterfaces 10.0.16.
 
 ## [2.0.9](https://github.com/oznetmaster/TeslaPowerwallCrestronDriver/releases/tag/v2.0.9) - 2026-11-10

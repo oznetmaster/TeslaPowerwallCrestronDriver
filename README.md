@@ -155,6 +155,12 @@ Crestron Home Driver NuGet Publishing Standard v1 is **not** an official Crestro
 5. Save the configuration and assign the driver to a room. Its tile appears on the **Home screen**, not the room screen.
 6. Open Home on a touch panel or app. Confirm that the tile is online and opens the live power page.
 
+### Upgrading to 2.0.10
+
+After the in-place update to Crestron driver version **2.0.010.0000**, open the existing driver's configuration and save it once. Retain all current settings and **leave the Tesla Refresh Token field blank** when existing authorization is working. The save acknowledges Crestron's configuration review and completes migration of the saved authorization to its new persistent data field. Confirm the driver is online and fresh Tesla readings are available.
+
+This is a one-time step for the 2.0.10 update. A new Tesla sign-in is required only to replace invalid authorization or deliberately change the account or Fleet API Client ID. See the [2.0.10 release notes](https://github.com/oznetmaster/TeslaPowerwallCrestronDriver/releases/tag/v2.0.10) for the verified upgrade procedure.
+
 ### Upgrading to 2.0.0
 
 **An in-place driver update is supported, but reconfiguration is required.** This is an Entity V2 driver: keep the existing instance and apply the update in Crestron Home Setup. You do not need to remove and re-add the driver.
